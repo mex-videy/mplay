@@ -119,11 +119,6 @@ color:#fff;
 
 <div class="container">
 
-<!-- IKLAN ATAS -->
-<div class="ad-box">
-PASTE KODE IKLAN ATAS DISINI
-</div>
-
 <!-- VIDEO -->
 <video id="videoPlayer" controls autoplay muted playsinline>
 <source id="videoSource" src="" type="video/mp4">
@@ -137,10 +132,6 @@ PASTE KODE IKLAN ATAS DISINI
 </div>
 </div>
 
-<!-- IKLAN BAWAH -->
-<div class="ad-box">
-PASTE KODE IKLAN BAWAH DISINI
-</div>
 
 <div class="title">
 Watch till the end 😳🔥
@@ -171,10 +162,18 @@ video.load();
 document.querySelector(".title").innerText = "Video not found";
 }
 
-// FAKE LOADING
-let progress = 0;
-const progressBar = document.getElementById("progressBar");
-const loadingText = document.getElementById("loadingText");
+function loadVideo(src){
+      video.src = src;
+      video.load();
+    }
+
+    loadVideo(base + ".mp4");
+
+    video.addEventListener("loadeddata", function(){
+      video.play().catch(function(){
+        console.log("Autoplay was blocked by the browser.");
+      });
+    }, {once:true});
 
 let loadingInterval = setInterval(() => {
 progress += Math.random() * 15;
